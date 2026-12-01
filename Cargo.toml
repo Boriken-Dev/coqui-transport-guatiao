@@ -64,7 +64,7 @@ alloc_instead_of_core = "warn"
 # A real library the tests load: `cargo test` builds it into target/<profile>/examples.
 [[example]]
 name = "pipe_library"
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 required-features = ["pipe"]
 
 [[test]]

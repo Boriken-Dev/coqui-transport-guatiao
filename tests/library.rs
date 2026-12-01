@@ -14,17 +14,52 @@ use coqui_transport_guatiao::contract::Contract;
 use coqui_transport_guatiao::guatiao::library::Registry;
 use coqui_transport_guatiao::guatiao::{Map, Value};
 
+/// The library cargo built for the example, wherever this cargo puts it: before 1.100 in the profile's
+/// `examples/`, since 1.100 in a folder of its package under `build/`. The profile folder is the first ancestor of
+/// the test binary with a `deps/` or `examples/` folder; the newest file of the exact name wins.
 fn library() -> PathBuf {
-    let tests = std::env::current_exe().expect("the test knows where it is");
-    let profile = tests
-        .parent()
-        .and_then(Path::parent)
-        .expect("a test binary is in target/<profile>/deps");
-    profile.join("examples").join(format!(
+    let name = format!(
         "{}pipe_library{}",
         std::env::consts::DLL_PREFIX,
         std::env::consts::DLL_SUFFIX
-    ))
+    );
+    let tests = std::env::current_exe().expect("the test knows where it is");
+    let profile = tests
+        .ancestors()
+        .skip(1)
+        .find(|dir| dir.join("deps").is_dir() || dir.join("examples").is_dir())
+        .expect("a test binary is in a target/<profile> folder");
+    let mut found: Vec<PathBuf> = [
+        profile.join(&name),
+        profile.join("deps").join(&name),
+        profile.join("examples").join(&name),
+    ]
+    .into_iter()
+    .filter(|path| path.is_file())
+    .collect();
+    let mut folders = vec![profile.join("build")];
+    while let Some(folder) = folders.pop() {
+        let Ok(entries) = std::fs::read_dir(&folder) else {
+            continue;
+        };
+        for entry in entries.filter_map(Result::ok) {
+            let Ok(kind) = entry.file_type() else {
+                continue;
+            };
+            if kind.is_dir() {
+                folders.push(entry.path());
+            } else if entry.file_name().to_string_lossy() == name {
+                found.push(entry.path());
+            }
+        }
+    }
+    found.sort_by_key(|path| {
+        core::cmp::Reverse(path.metadata().and_then(|meta| meta.modified()).ok())
+    });
+    found
+        .into_iter()
+        .next()
+        .unwrap_or_else(|| profile.join("examples").join(name))
 }
 
 fn endpoint(directory: &Path, name: &str) -> String {
