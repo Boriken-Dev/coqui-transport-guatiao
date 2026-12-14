@@ -11,7 +11,7 @@ publish = false
 coqui-transport-guatiao = { path = "../..", features = ["contract"] }
 # A direct dependency so that build.rs learns where Cargo checked out guatiao, whose Python binding and source of
 # Python libraries the test needs.
-guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "ab2c9b98ce2353d8b3e8cd5950cbdd5dd9b012c0", features = ["provider", "load"] }
+guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "8b0bee8e0c9f76741deab1b45ec8a36b7940ee79", features = ["provider", "load"] }
 
 [lints.rust]
 missing_docs = "warn"
