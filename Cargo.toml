@@ -82,3 +82,7 @@ required-features = ["pipe", "contract"]
 [[test]]
 name = "websocket"
 required-features = ["websocket", "contract"]
+
+[[test]]
+name = "idle"
+required-features = ["contract"]
