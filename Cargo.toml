@@ -32,11 +32,11 @@ websocket = ["dep:coqui-transport-web", "coqui-transport-web/websocket", "dep:ur
 
 [dependencies]
 # The kind, its provider derive and the value model. Alpha, by revision: every project building against the kind needs the same one.
-guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "59714ff29dde2e8a1213852ddb50d562cb200518", features = ["provider"] }
+guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "0f8ef9acf2ef1baa42c2e353cda02d13a5797597", features = ["provider"] }
 # The channel a connection is carried over: guatiao's own object kinds, at the same revision.
-guatiao-channel = { git = "https://github.com/Boriken-Dev/guatiao", rev = "59714ff29dde2e8a1213852ddb50d562cb200518" }
+guatiao-channel = { git = "https://github.com/Boriken-Dev/guatiao", rev = "0f8ef9acf2ef1baa42c2e353cda02d13a5797597" }
 # A settings type described by coqui-builder as a guatiao schema and value.
-guatiao-builder = { git = "https://github.com/Boriken-Dev/guatiao", rev = "59714ff29dde2e8a1213852ddb50d562cb200518" }
+guatiao-builder = { git = "https://github.com/Boriken-Dev/guatiao", rev = "0f8ef9acf2ef1baa42c2e353cda02d13a5797597" }
 # Describes the settings types and lists their non-default values. By revision, as the family pins it.
 coqui-builder = { git = "https://github.com/Boriken-Dev/coqui-builder", rev = "c51fa9448ba0ea33826528b3fdd27d0a22512c63", features = ["derive"] }
 # The channel contract a transport implements. No guatiao in it, and none is added: this crate is where the two meet.
@@ -46,8 +46,8 @@ coqui-transport-web = { git = "https://github.com/Boriken-Dev/coqui-transport-we
 url = { version = "2.5", optional = true }
 
 [dev-dependencies]
-guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "59714ff29dde2e8a1213852ddb50d562cb200518", features = ["provider", "load"] }
-guatiao-serde = { git = "https://github.com/Boriken-Dev/guatiao", rev = "59714ff29dde2e8a1213852ddb50d562cb200518", features = ["json"] }
+guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "0f8ef9acf2ef1baa42c2e353cda02d13a5797597", features = ["provider", "load"] }
+guatiao-serde = { git = "https://github.com/Boriken-Dev/guatiao", rev = "0f8ef9acf2ef1baa42c2e353cda02d13a5797597", features = ["json"] }
 serde_json = "1"
 tempfile = "3"
 
